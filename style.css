@@ -28,3 +28,20 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   height: auto !important;
   object-fit: contain;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.footer-links a:hover {
+  opacity: 0.5;
+}
