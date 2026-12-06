@@ -23,7 +23,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 }
 .footer-logo {
   display: block;
-  width: 180px !important;
+  width: 200px !important;
   max-width: none !important;
   height: auto !important;
   object-fit: contain;
