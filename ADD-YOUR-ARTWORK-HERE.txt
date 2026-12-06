@@ -1,0 +1,1 @@
+Add your artwork images to this folder, then follow the README instructions to place them in the project grid.
