@@ -110,15 +110,11 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .about-background-logo {
   position: absolute;
   z-index: -1;
-  width: min(65%, 650px);
+  width: min(85%, 850px);
   height: auto;
-  right: 2%;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.13;
+  right: -8%;
+  bottom: -12%;
+  opacity: 0.16;
   pointer-events: none;
   object-fit: contain;
-}
-.project:nth-child(4) {
-  margin-top: 110px;
 }
