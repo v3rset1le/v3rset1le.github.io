@@ -8,7 +8,7 @@ h1{font:clamp(78px,16.5vw,230px)/.76 "Archivo Black";letter-spacing:-.095em;marg
 .hero-foot{display:flex;justify-content:space-between;align-items:end;max-width:900px}.hero-foot p{font-size:clamp(17px,2vw,25px);line-height:1.25;max-width:440px;margin:0}.burst{width:135px;height:135px;background:var(--yellow);border:var(--line);border-radius:50%;display:grid;place-content:center;text-align:center;font:19px/.9 "Archivo Black";transform:rotate(11deg);box-shadow:5px 5px var(--ink)}.burst b{font-size:25px;margin-top:5px}.hero-stamp{position:absolute;right:5vw;top:27%;font:10px/1.5 "DM Mono";transform:rotate(90deg);transform-origin:right}
 .ticker{overflow:hidden;white-space:nowrap;background:var(--blue);color:white;border-top:var(--line);border-bottom:var(--line);padding:13px 0;font:14px "DM Mono"}.ticker div{width:max-content;animation:scroll 30s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
 .section{padding:80px 4vw;border-bottom:var(--line)}.section-title{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}.section-title h2,.about h2{font:clamp(48px,8vw,100px)/.83 "Archivo Black";letter-spacing:-.08em;margin:13px 0 0}.section-title>p{max-width:230px;font-size:14px;line-height:1.4}.blue-dot{color:var(--blue)}
-.project-grid{display:grid;grid-template-columns:1.15fr .85fr;border-top:var(--line);border-left:var(--line)}.project{padding:14px;border-right:var(--line);border-bottom:var(--line);display:block;min-width:0}.project-offset{margin-top:70px}.project-offset-up{margin-top:-70px}.art{height:clamp(240px,33vw,470px);border:var(--line);display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .3s}.project:hover .art{transform:rotate(-1deg) scale(.975)}.art-word{font:clamp(40px,7vw,100px)/.82 "Archivo Black";letter-spacing:-.08em;text-align:center;z-index:1}.art-red{background:var(--red);color:var(--yellow)}.art-yellow{background:var(--yellow);color:var(--blue)}.art-blue{background:var(--blue);color:var(--paper)}.art-paper{background:#d8d0c2;color:var(--red)}
+.project-grid{display:grid;grid-template-columns:1.15fr .85fr;border-top:var(--line);border-left:var(--line)}.project{padding:14px;border-right:var(--line);border-bottom:var(--line);display:block;min-width:0}.project-offset{margin-top:70px}.project-offset-up{margin-top:-70px}.art{height:clamp(240px,33vw,470px);border:var(--line);display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .3s}.art-word{font:clamp(40px,7vw,100px)/.82 "Archivo Black";letter-spacing:-.08em;text-align:center;z-index:1}.art-red{background:var(--red);color:var(--yellow)}.art-yellow{background:var(--yellow);color:var(--blue)}.art-blue{background:var(--blue);color:var(--paper)}.art-paper{background:#d8d0c2;color:var(--red)}
 .shape{position:absolute;border:15px solid var(--ink)}.circle{width:65%;aspect-ratio:1;border-radius:50%;transform:rotate(25deg)}.stripe{width:150%;height:32px;background:var(--red);border:0;transform:rotate(-34deg)}.square{width:160px;height:160px;background:var(--yellow);transform:rotate(45deg)}.oval{width:70%;height:65%;border-radius:50% 0 50% 0;transform:rotate(-22deg)}
 .project-caption{display:flex;justify-content:space-between;gap:12px;padding-top:13px;font:10px "DM Mono";letter-spacing:.04em}.project-caption b{font:700 14px "Space Grotesk"}.small-note{margin-top:18px;font-size:9px}
 .experiment-row{display:grid;grid-template-columns:60px 1fr 40px;gap:15px;align-items:start;border-top:var(--line);padding:22px 0}.experiment-number,.experiment-mark{font:18px "DM Mono"}.experiment-row h3{font:clamp(23px,3vw,38px) "Archivo Black";letter-spacing:-.04em;margin:0 0 7px}.experiment-row p{margin:0;max-width:560px;font-size:14px;line-height:1.45}.experiment-mark{justify-self:end;font-size:26px}
@@ -57,7 +57,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 }
 
 .project-art {
-  height: clamp(260px, 33vw, 470px);
+  height: clamp(180px, 22vw, 300px);
   border: var(--line);
   background: #e5dfd3;
   display: flex;
@@ -67,21 +67,21 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transition: transform 0.3s ease;
 }
 
-.project-art {
-  height: clamp(180px, 22vw, 300px);
-  border: var(--line);
-  background: #e5dfd3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
 .project-art img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  transition: transform 0.4s ease;
+}
+
+/* PROJECT HOVER EFFECT */
+.project:hover .project-art {
+  transform: rotate(-1deg) scale(.975);
+}
+
+.project:hover .project-art img {
+  transform: scale(1.04);
 }
 
 @media (max-width: 700px) {
@@ -89,5 +89,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     height: 240px;
   }
 }
-
-
+.project:hover {
+  background: yellow !important;
+}
