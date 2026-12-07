@@ -82,7 +82,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transition: transform 0.4s ease;
 }
 
-/* PROJECT HOVER EFFECT */
 .project:hover .project-art {
   transform: rotate(-1deg) scale(.975);
 }
@@ -91,17 +90,38 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transform: scale(1.04);
 }
 .project-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  grid-template-rows: auto auto;
   align-items: start;
+  border-left: var(--line);
+  row-gap: 0;
 }
 
-.project-offset {
+.project {
+  margin: 0;
+  align-self: start;
+}
+
+.project:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.project:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
   margin-top: 110px;
 }
 
 .project:nth-child(3) {
-  margin-top: 0;
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: -110px;
 }
 
 .project:nth-child(4) {
-  margin-top: 110px;
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0;
 }
