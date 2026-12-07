@@ -321,3 +321,16 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     padding: 50px 6vw 60px;
   }
 }
+@media (max-width: 700px) {
+  .project-offset,
+  .project-offset-up,
+  .project:nth-child(3),
+  .project:nth-child(4) {
+    margin-top: 0 !important;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
