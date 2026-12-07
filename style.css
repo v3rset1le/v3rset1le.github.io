@@ -90,15 +90,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transform: scale(1.04);
 }
 .project-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
   align-items: start;
-  border-left: var(--line);
-  row-gap: 0;
-}
-
-.project {
-  margin: 0;
 }
 
 .project-offset {
@@ -106,9 +98,9 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 }
 
 .project:nth-child(3) {
-  margin-top: 0;
+  margin-top: 20px;
 }
 
 .project:nth-child(4) {
-  margin-top: 0;
+  margin-top: -65px;
 }
