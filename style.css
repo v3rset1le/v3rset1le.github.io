@@ -56,3 +56,37 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   opacity: 0.55;
 }
 
+.project-art {
+  height: clamp(260px, 33vw, 470px);
+  border: var(--line);
+  background: #e5dfd3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.project-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project:hover .project-art {
+  transform: rotate(-1deg) scale(0.975);
+}
+
+.project:hover .project-art img {
+  transform: scale(1.025);
+}
+
+@media (max-width: 700px) {
+  .project-art {
+    height: 300px;
+  }
+}
+
+
