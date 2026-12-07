@@ -105,20 +105,3 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .project:nth-child(4) {
   margin-top: 110px;
 }
-.about {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.about-background-logo {
-  position: absolute;
-  z-index: -1;
-  width: min(85%, 850px);
-  height: auto;
-  right: -8%;
-  bottom: -12%;
-  opacity: 0.16;
-  pointer-events: none;
-  object-fit: contain;
-}
