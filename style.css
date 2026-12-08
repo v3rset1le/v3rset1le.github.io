@@ -336,7 +336,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 }
 .mercurial-end-logo {
   display: block;
-  width: min(750px, 95vw);
+  width: min(1125px, 95vw);
   max-height: 220px;
   object-fit: contain;
   object-position: left center;
