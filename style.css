@@ -342,3 +342,26 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   object-position: left center;
   margin-top: 12px;
 }
+.project-extra-image {
+  padding: 0 8vw 80px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.project-extra-image img {
+  display: block;
+  width: min(280px, 45vw);
+  height: auto;
+  border: var(--line);
+  transform: rotate(3deg);
+}
+
+@media(max-width:700px) {
+  .project-extra-image {
+    padding: 0 6vw 55px;
+  }
+
+  .project-extra-image img {
+    width: min(220px, 65vw);
+  }
+}
