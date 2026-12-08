@@ -423,3 +423,14 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     width: min(100%, 380px);
   }
 }
+.project-extra-image {
+  overflow: hidden;
+}
+
+.project-extra-image img {
+  transition: transform .4s ease;
+}
+
+.project-extra-image:hover img {
+  transform: rotate(-2deg) scale(1.04);
+}
