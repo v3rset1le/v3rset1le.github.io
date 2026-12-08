@@ -434,3 +434,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .project-extra-image:hover img {
   transform: rotate(-2deg) scale(1.04);
 }
+.project-extra-image {
+  padding-top: 15px;
+}
