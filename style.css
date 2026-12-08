@@ -334,3 +334,11 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     align-items: start;
   }
 }
+.mercurial-end-logo {
+  display: block;
+  width: min(500px, 85vw);
+  max-height: 150px;
+  object-fit: contain;
+  object-position: left center;
+  margin-top: 12px;
+}
