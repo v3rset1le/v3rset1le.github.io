@@ -986,3 +986,22 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   .join-sticker {right:0;top:20%;width:85px;font-size:10px}
   .join-message {padding:45px 6vw}
 }
+.burst {
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+  transform-origin: center;
+}
+
+.burst:hover {
+  transform: rotate(-6deg) scale(1.08);
+  color: var(--blue);
+}
+
+.burst b {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.burst:hover b {
+  transform: rotate(15deg) scale(1.2);
+}
