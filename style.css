@@ -774,3 +774,215 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     padding: 60px 6vw;
   }
 }
+/* USE YOUR HEAD */
+.uyh-hero h1 em { color:var(--blue); }
+.uyh-manifesto {
+  background:var(--blue);
+  color:var(--paper);
+  border-top:var(--line);
+  border-bottom:var(--line);
+  padding:55px 8vw 45px;
+  position:relative;
+}
+.uyh-manifesto-number,
+.uyh-manifesto > span {font:10px "DM Mono",monospace;letter-spacing:.08em}
+.uyh-manifesto p {
+  font:clamp(65px,13vw,175px)/.78 "Archivo Black";
+  letter-spacing:-.085em;
+  margin:55px 0 45px;
+}
+.uyh-manifesto p em {color:var(--yellow);font-style:normal}
+.uyh-manifesto > span {display:block;text-align:right}
+.uyh-end h2 {color:var(--blue)}
+.uyh-extra h2 em {color:var(--blue)}
+
+/* DO WE SIT OR STAND */
+.dwsos-hero {
+  position:relative;
+  padding:80px 8vw 55px;
+  border-bottom:var(--line);
+  overflow:hidden;
+}
+.dwsos-hero-top,.dwsos-hero-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  font:10px "DM Mono",monospace;
+  letter-spacing:.06em;
+}
+.dwsos-hero h1 {
+  font:clamp(70px,13vw,175px)/.79 "Archivo Black";
+  letter-spacing:-.09em;
+  margin:75px 0 65px;
+}
+.dwsos-hero h1 em {color:var(--red);font-style:normal;-webkit-text-stroke:2px var(--ink)}
+.dwsos-hero-bottom {align-items:end}
+.dwsos-hero-bottom p {max-width:390px;font:17px/1.5 "Space Grotesk";margin:0}
+.dwsos-vertical-note {
+  position:absolute;
+  right:2.5vw;
+  top:35%;
+  writing-mode:vertical-rl;
+  font:9px "DM Mono",monospace;
+}
+.dwsos-feature {background:#e8e1d6}
+.dwsos-choice {
+  background:var(--red);
+  color:var(--paper);
+  border-top:var(--line);
+  border-bottom:var(--line);
+  padding:55px 8vw 45px;
+}
+.dwsos-choice-intro {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font:10px "DM Mono",monospace;
+}
+.dwsos-choice-options {display:grid;grid-template-columns:1fr 1fr;margin:45px 0}
+.dwsos-option {
+  font:clamp(55px,11vw,145px)/.85 "Archivo Black";
+  letter-spacing:-.08em;
+  padding:30px 0;
+}
+.dwsos-option span {color:var(--yellow)}
+.dwsos-sit {border-right:2px solid var(--paper)}
+.dwsos-stand {padding-left:7%}
+.dwsos-choice-foot {font:10px "DM Mono",monospace}
+.dwsos-end h2 em {color:var(--red);font-style:normal}
+
+/* I THINK I KNOW WHAT'S NEXT */
+.wn-hero {padding:65px 8vw 55px;border-bottom:var(--line);overflow:hidden}
+.wn-hero-top,.wn-hero-bottom {
+  display:flex;justify-content:space-between;gap:20px;
+  font:10px "DM Mono",monospace;letter-spacing:.06em;
+}
+.wn-hero-main {position:relative;padding:55px 0 45px}
+.wn-hero-main h1 {
+  font:clamp(65px,12.5vw,165px)/.8 "Archivo Black";
+  letter-spacing:-.09em;
+  margin:25px 0 0;
+}
+.wn-hero-main h1 em {color:var(--blue);font-style:normal}
+.wn-side-note {
+  display:block;
+  font:9px "DM Mono",monospace;
+  letter-spacing:.08em;
+}
+.wn-orbit {
+  position:absolute;
+  right:7%;
+  top:35%;
+  width:clamp(75px,11vw,145px);
+  aspect-ratio:1;
+  border:var(--line);
+  border-radius:50%;
+  background:var(--yellow);
+  display:grid;
+  place-content:center;
+  text-align:center;
+  transform:rotate(12deg);
+  box-shadow:5px 5px var(--ink);
+  font:clamp(14px,2vw,23px)/.95 "Archivo Black";
+}
+.wn-hero-bottom {align-items:end}
+.wn-hero-bottom p {max-width:390px;font:17px/1.5 "Space Grotesk";margin:0}
+.wn-interlude {
+  display:grid;
+  grid-template-columns:1fr 2fr 1fr;
+  align-items:center;
+  gap:25px;
+  padding:60px 8vw;
+  background:var(--yellow);
+  border-bottom:var(--line);
+}
+.wn-interlude > span {font:10px "DM Mono",monospace}
+.wn-interlude > span:last-child {text-align:right}
+.wn-interlude-copy p {
+  font:clamp(45px,8vw,105px)/.82 "Archivo Black";
+  letter-spacing:-.075em;
+  margin:0;
+}
+.wn-interlude-copy em {font-style:normal;color:var(--blue)}
+.wn-end h2 {color:var(--blue)}
+
+/* JOIN IT */
+.join-hero {
+  background:var(--blue);
+  color:var(--paper);
+  padding:55px 8vw 50px;
+  border-bottom:var(--line);
+  overflow:hidden;
+}
+.join-hero-top,.join-hero-bottom {
+  display:flex;justify-content:space-between;gap:20px;
+  font:10px "DM Mono",monospace;letter-spacing:.06em;
+}
+.join-title-wrap {position:relative;padding:65px 0 55px}
+.join-hey {font:11px "DM Mono",monospace}
+.join-title-wrap h1 {
+  font:clamp(110px,22vw,285px)/.72 "Archivo Black";
+  letter-spacing:-.105em;
+  margin:30px 0;
+}
+.join-title-wrap h1 em {font-style:normal;color:var(--yellow)}
+.join-sticker {
+  position:absolute;
+  right:8%;
+  top:30%;
+  width:clamp(85px,12vw,145px);
+  aspect-ratio:1;
+  border:var(--line);
+  border-radius:50%;
+  background:var(--yellow);
+  color:var(--ink);
+  display:grid;
+  place-content:center;
+  text-align:center;
+  transform:rotate(12deg);
+  box-shadow:5px 5px var(--ink);
+  font:clamp(10px,1.2vw,14px)/1.1 "DM Mono",monospace;
+}
+.join-hero-bottom {align-items:end}
+.join-hero-bottom p {max-width:390px;font:17px/1.5 "Space Grotesk";margin:0}
+.join-message {
+  padding:65px 8vw;
+  background:var(--yellow);
+  border-top:var(--line);
+  border-bottom:var(--line);
+}
+.join-message > span {font:10px "DM Mono",monospace}
+.join-message h2 {
+  font:clamp(60px,11vw,145px)/.82 "Archivo Black";
+  letter-spacing:-.08em;
+  margin:45px 0 35px;
+}
+.join-message h2 em {color:var(--blue);font-style:normal}
+.join-message p {max-width:400px;line-height:1.6}
+.join-end h2 {color:var(--red)}
+
+/* MOBILE */
+@media(max-width:700px) {
+  .uyh-manifesto {padding:40px 6vw}
+  .uyh-manifesto p {font-size:clamp(65px,16vw,110px);margin:45px 0 35px}
+  .dwsos-hero {padding:60px 6vw 40px}
+  .dwsos-hero h1 {font-size:clamp(65px,14vw,105px);margin:60px 0 45px}
+  .dwsos-hero-bottom,.wn-hero-bottom,.join-hero-bottom {align-items:flex-start;flex-direction:column}
+  .dwsos-vertical-note {right:1vw;font-size:8px}
+  .dwsos-choice {padding:40px 6vw}
+  .dwsos-choice-intro {flex-direction:column;gap:8px}
+  .dwsos-choice-options {margin:30px 0}
+  .dwsos-option {font-size:clamp(45px,11vw,75px)}
+  .wn-hero {padding:50px 6vw 40px}
+  .wn-hero-main {padding:50px 0 40px}
+  .wn-hero-main h1 {font-size:clamp(55px,12.5vw,95px)}
+  .wn-orbit {right:0;top:43%;width:75px;font-size:13px}
+  .wn-interlude {grid-template-columns:1fr;gap:25px;padding:45px 6vw}
+  .wn-interlude > span:last-child {text-align:left}
+  .wn-interlude-copy p {font-size:clamp(55px,12vw,85px)}
+  .join-hero {padding:40px 6vw}
+  .join-title-wrap {padding:55px 0 45px}
+  .join-title-wrap h1 {font-size:clamp(110px,23vw,175px)}
+  .join-sticker {right:0;top:20%;width:85px;font-size:10px}
+  .join-message {padding:45px 6vw}
+}
