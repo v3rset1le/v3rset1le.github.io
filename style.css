@@ -437,3 +437,20 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .project-extra-image {
   padding-top: 15px;
 }
+.experiment-row {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.experiment-row:hover h3 {
+  color: var(--red);
+}
+
+.experiment-row .experiment-mark {
+  transition: transform .25s ease;
+}
+
+.experiment-row:hover .experiment-mark {
+  transform: translate(4px, -4px);
+}
