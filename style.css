@@ -1005,3 +1005,11 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .burst:hover b {
   transform: rotate(15deg) scale(1.2);
 }
+.join-sticker {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.join-sticker:hover {
+  transform: rotate(-8deg) scale(1.12);
+}
