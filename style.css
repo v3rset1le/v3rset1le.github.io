@@ -1065,3 +1065,205 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   min-height: 0;
   aspect-ratio: 1.35 / 1;
 }
+
+/* =================================
+   PYLON — MONOCHROME PROJECT PAGE
+================================= */
+
+.pylon-page {
+  --pylon-black: #111111;
+  --pylon-white: #f5f5f2;
+  background: var(--pylon-white);
+  color: var(--pylon-black);
+}
+
+.pylon-hero {
+  background: var(--pylon-black);
+  color: var(--pylon-white);
+  padding: 55px 8vw 50px;
+  border-bottom: 2px solid var(--pylon-black);
+  overflow: hidden;
+}
+
+.pylon-hero-top,
+.pylon-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+
+.pylon-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pylon-white);
+  border: 1px solid var(--pylon-white);
+  margin-right: 8px;
+}
+
+.pylon-title-wrap {
+  position: relative;
+  padding: 75px 0 65px;
+}
+
+.pylon-hey {
+  font: 11px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.pylon-title-wrap h1 {
+  font: clamp(120px, 25vw, 330px)/.75 "Archivo Black";
+  letter-spacing: -.11em;
+  margin: 35px 0;
+  color: var(--pylon-white);
+}
+
+.pylon-title-wrap h1 span {
+  color: var(--pylon-black);
+  -webkit-text-stroke: 2px var(--pylon-white);
+}
+
+.pylon-sticker {
+  position: absolute;
+  right: 8%;
+  top: 30%;
+  width: clamp(90px, 12vw, 150px);
+  aspect-ratio: 1;
+  border: 2px solid var(--pylon-white);
+  border-radius: 50%;
+  background: var(--pylon-white);
+  color: var(--pylon-black);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: rotate(10deg);
+  box-shadow: 5px 5px rgba(255,255,255,.25);
+  font: clamp(12px, 1.5vw, 17px)/1.05 "DM Mono", monospace;
+}
+
+.pylon-hero-bottom {
+  align-items: end;
+}
+
+.pylon-hero-bottom p {
+  max-width: 420px;
+  font: 17px/1.5 "Space Grotesk";
+  margin: 0;
+}
+
+.pylon-feature {
+  background: var(--pylon-white);
+}
+
+.pylon-feature .project-feature-label {
+  color: var(--pylon-black);
+}
+
+.pylon-feature > a {
+  border: 2px solid var(--pylon-black);
+  background: #dededb;
+}
+
+.pylon-interlude {
+  background: var(--pylon-black);
+  color: var(--pylon-white);
+  padding: 65px 8vw 60px;
+  border-top: 2px solid var(--pylon-black);
+  border-bottom: 2px solid var(--pylon-black);
+}
+
+.pylon-interlude > span {
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.pylon-interlude h2 {
+  font: clamp(55px, 10vw, 130px)/.84 "Archivo Black";
+  letter-spacing: -.08em;
+  margin: 55px 0 45px;
+}
+
+.pylon-interlude h2 span {
+  color: var(--pylon-black);
+  -webkit-text-stroke: 2px var(--pylon-white);
+}
+
+.pylon-interlude > span:last-child {
+  display: block;
+  text-align: right;
+}
+
+.pylon-information {
+  background: var(--pylon-white);
+}
+
+.pylon-information .project-info-heading h2 {
+  color: var(--pylon-black);
+}
+
+.pylon-information .project-info-heading h2 span {
+  color: var(--pylon-white);
+  -webkit-text-stroke: 2px var(--pylon-black);
+}
+
+.pylon-end {
+  background: var(--pylon-black);
+  color: var(--pylon-white);
+  border-top: 2px solid var(--pylon-black);
+}
+
+.pylon-end h2 {
+  color: var(--pylon-white);
+}
+
+.pylon-end h2 span {
+  color: var(--pylon-black);
+  -webkit-text-stroke: 2px var(--pylon-white);
+}
+
+.pylon-end > a {
+  border-color: var(--pylon-white);
+}
+
+/* PYLON MOBILE */
+
+@media(max-width:700px) {
+  .pylon-hero {
+    padding: 40px 6vw;
+  }
+
+  .pylon-hero-top,
+  .pylon-hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pylon-title-wrap {
+    padding: 65px 0 55px;
+  }
+
+  .pylon-title-wrap h1 {
+    font-size: clamp(105px, 24vw, 175px);
+  }
+
+  .pylon-sticker {
+    right: 0;
+    top: 12%;
+    width: 80px;
+    font-size: 10px;
+  }
+
+  .pylon-interlude {
+    padding: 45px 6vw;
+  }
+
+  .pylon-interlude h2 {
+    font-size: clamp(48px, 11vw, 80px);
+    margin: 40px 0;
+  }
+}
+
