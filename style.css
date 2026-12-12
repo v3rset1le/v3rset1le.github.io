@@ -1114,7 +1114,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 }
 
 .pylon-title-wrap h1 {
-  font: clamp(120px, 25vw, 330px)/.75 "Archivo Black";
+  font: clamp(100px, 19vw, 250px)/.85 "Archivo Black";
   letter-spacing: -.11em;
   margin: 35px 0;
   color: var(--pylon-white);
@@ -1238,7 +1238,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   }
 
   .pylon-title-wrap h1 {
-    font-size: clamp(105px, 24vw, 175px);
+    font-size: clamp(85px, 19vw, 140px);
   }
 
   .pylon-sticker {
