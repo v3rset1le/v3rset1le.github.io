@@ -1013,3 +1013,58 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 .join-sticker:hover {
   transform: rotate(-8deg) scale(1.12);
 }
+/* ARCHIVE — INTERACTIVE PROJECT PREVIEWS */
+
+.archive-card-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.archive-card-preview {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  transition: opacity 0.45s ease;
+}
+
+.archive-card-art > span,
+.archive-card-art > strong {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .archive-card:hover .archive-card-preview {
+    opacity: 1;
+  }
+
+  .archive-card:hover .archive-card-art > span,
+  .archive-card:hover .archive-card-art > strong {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  .archive-card:hover .archive-card-art {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-card-preview,
+  .archive-card-art > span,
+  .archive-card-art > strong {
+    transition: none;
+  }
+}
