@@ -1266,3 +1266,101 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transform: rotate(-8deg) scale(1.12);
   box-shadow: 7px 7px rgba(255,255,255,.35);
 }
+/* SITE LOADER */
+
+#site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 6vw;
+  background: var(--paper);
+  color: var(--ink);
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+html.has-loader body > *:not(#site-loader) {
+  visibility: hidden;
+}
+
+#site-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-top,
+.loader-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.loader-main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.loader-main h1 {
+  font: clamp(65px, 13vw, 150px)/.85 "Archivo Black";
+  letter-spacing: -.09em;
+  margin: 0 0 20px;
+}
+
+.loader-main h1 span {
+  color: var(--blue);
+}
+
+.loader-main p {
+  font: 11px "DM Mono", monospace;
+  margin: 0 0 25px;
+}
+
+.loader-scribble {
+  width: 100%;
+  overflow: visible;
+}
+
+.loader-scribble path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loader-scribble .scribble-black {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.loader-scribble .scribble-blue {
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  opacity: .85;
+}
+
+.loader-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  font: 10px "DM Mono", monospace;
+}
+
+.loader-progress strong {
+  font: 20px "Archivo Black";
+}
+
+@media(max-width:600px) {
+  #site-loader { padding: 25px 6vw; }
+  .loader-top,
+  .loader-bottom { font-size: 9px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #site-loader { transition: none; }
+}
