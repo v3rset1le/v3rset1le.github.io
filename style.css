@@ -612,15 +612,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   aspect-ratio: 2.1 / 1;
 }
 
-.archive-card-art span {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 2;
-  font: 11px "DM Mono", monospace;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
 .archive-card-art strong {
   position: relative;
   z-index: 1;
@@ -1043,7 +1034,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   transition: opacity 0.45s ease;
 }
 
-.archive-card-art > span,
 .archive-card-art > strong {
   position: relative;
   z-index: 1;
@@ -1055,7 +1045,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     opacity: 1;
   }
 
-  .archive-card:hover .archive-card-art > span,
   .archive-card:hover .archive-card-art > strong {
     opacity: 0;
     transform: translateY(-8px);
@@ -1068,7 +1057,6 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 
 @media (prefers-reduced-motion: reduce) {
   .archive-card-preview,
-  .archive-card-art > span,
   .archive-card-art > strong {
     transition: none;
   }
@@ -1077,15 +1065,3 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   min-height: 0;
   aspect-ratio: 1.35 / 1;
 }
-.archive-card .archive-card-art > span:first-child {
-  position: absolute !important;
-  top: 18px !important;
-  left: 18px !important;
-  right: auto !important;
-  bottom: auto !important;
-  z-index: 5 !important;
-  display: block !important;
-  margin: 0 !important;
-  transform: none !important;
-}
-
