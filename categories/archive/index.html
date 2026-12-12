@@ -232,42 +232,45 @@ document.querySelectorAll(".archive-card").forEach(card => {
   let startTime = 0;
   let lastMove = 0;
   let progress = 0;
-  let zoom = 1;
   let targetProgress = 0;
+  let zoom = 1;
 
   const duration = 14000;
+  const clamp = (value, min, max) =>
+    Math.max(min, Math.min(max, value));
 
   function updateImage() {
     if (!active) return;
 
     const now = performance.now();
 
-    // Automatically travel down and back up.
-    const elapsed = now - startTime;
-    const phase = (elapsed % duration) / duration;
+    // Automatically scroll down, then back up.
+    const phase = ((now - startTime) % duration) / duration;
     const automaticProgress =
       phase < 0.5 ? phase * 2 : 2 - phase * 2;
 
-    // Mouse movement temporarily takes control.
-    const mouseIsActive = now - lastMove < 1200;
+    // Let the cursor take control temporarily.
+    if (now - lastMove >= 1200) {
+      targetProgress = automaticProgress;
+    }
 
-    targetProgress = mouseIsActive
-      ? targetProgress
-      : automaticProgress;
-
+    // Smoothly move towards the target position.
     progress += (targetProgress - progress) * 0.075;
 
     if (img.complete && img.naturalWidth) {
       const boxWidth = box.clientWidth;
       const boxHeight = box.clientHeight;
+
       const imageHeight =
         boxWidth * img.naturalHeight / img.naturalWidth;
 
-      const travel = Math.max(0, imageHeight * zoom - boxHeight);
+      const scaledHeight = imageHeight * zoom;
+      const travel = Math.max(0, scaledHeight - boxHeight);
       const y = -travel * progress;
 
-      img.style.transform =
-        `translate3d(0, ${y}px, 0) scale(${zoom})`;
+      // Position and zoom are calculated separately.
+      img.style.top = `${y}px`;
+      img.style.transform = `scale(${zoom})`;
     }
 
     frame = requestAnimationFrame(updateImage);
@@ -283,7 +286,8 @@ document.querySelectorAll(".archive-card").forEach(card => {
     targetProgress = 0;
     zoom = 1;
 
-    img.style.setProperty("--preview-y", "0px");
+    img.style.top = "0px";
+    img.style.transform = "scale(1)";
 
     if (frame) cancelAnimationFrame(frame);
     frame = requestAnimationFrame(updateImage);
@@ -294,22 +298,25 @@ document.querySelectorAll(".archive-card").forEach(card => {
 
     const rect = box.getBoundingClientRect();
 
-    targetProgress = Math.max(
+    targetProgress = clamp(
+      (event.clientY - rect.top) / rect.height,
       0,
-      Math.min(1, (event.clientY - rect.top) / rect.height)
+      1
     );
 
     lastMove = performance.now();
   });
 
+  // Scroll over the artwork to zoom in and out.
   card.addEventListener("wheel", event => {
     if (!active) return;
 
     event.preventDefault();
 
-    zoom = Math.max(
+    zoom = clamp(
+      zoom + (event.deltaY < 0 ? 0.08 : -0.08),
       1,
-      Math.min(2.5, zoom + (event.deltaY < 0 ? 0.08 : -0.08))
+      2.5
     );
   }, { passive: false });
 
@@ -323,7 +330,10 @@ document.querySelectorAll(".archive-card").forEach(card => {
 
     zoom = 1;
     progress = 0;
-    img.style.transform = "";
+    targetProgress = 0;
+
+    img.style.top = "0px";
+    img.style.transform = "scale(1)";
   });
 });
 </script>
