@@ -1238,7 +1238,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   }
 
   .pylon-title-wrap h1 {
-    font-size: clamp(85px, 19vw, 140px);
+    font-size: clamp(105px, 24vw, 175px);
   }
 
   .pylon-sticker {
@@ -1256,4 +1256,13 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     font-size: clamp(48px, 11vw, 80px);
     margin: 40px 0;
   }
+}
+.pylon-sticker {
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.pylon-sticker:hover {
+  transform: rotate(-8deg) scale(1.12);
+  box-shadow: 7px 7px rgba(255,255,255,.35);
 }
