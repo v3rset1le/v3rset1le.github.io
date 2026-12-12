@@ -108,4 +108,3 @@ if (document.readyState === "loading") {
 } else {
   startSiteLoader();
 }
-alert("SCRIPT.JS IS WORKING");
