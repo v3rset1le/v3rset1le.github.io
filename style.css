@@ -616,12 +616,17 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   position: absolute;
   top: 18px;
   left: 18px;
+  z-index: 2;
   font: 11px "DM Mono", monospace;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .archive-card-art strong {
+  position: relative;
+  z-index: 1;
   font: clamp(45px, 7vw, 90px)/.82 "Archivo Black";
   letter-spacing: -.075em;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .archive-red {
