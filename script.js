@@ -93,7 +93,7 @@ function startSiteLoader() {
         setTimeout(() => loader.remove(), 550);
       }, reducedMotion ? 0 : 250);
 
-    }, reducedMotion ? 0 : Math.max(0, 600 - (performance.now() - start)));
+    }, reducedMotion ? 0 : Math.max(0, 3500 - (performance.now() - start)));
   }
 
   if (document.readyState === "complete") {
