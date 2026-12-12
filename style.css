@@ -1077,3 +1077,15 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   min-height: 0;
   aspect-ratio: 1.35 / 1;
 }
+.archive-card .archive-card-art > span:first-child {
+  position: absolute !important;
+  top: 18px !important;
+  left: 18px !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 5 !important;
+  display: block !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
