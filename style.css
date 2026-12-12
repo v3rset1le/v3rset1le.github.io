@@ -1128,8 +1128,8 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 
 .pylon-sticker {
   position: absolute;
-  right: 8%;
-  top: 30%;
+  right: 3%;
+  top: 0;
   width: clamp(90px, 12vw, 150px);
   aspect-ratio: 1;
   border: 2px solid var(--pylon-white);
@@ -1251,11 +1251,11 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   }
 
   .pylon-sticker {
-    right: 0;
-    top: 12%;
-    width: 80px;
-    font-size: 10px;
-  }
+  right: 0;
+  top: -10px;
+  width: 70px;
+  font-size: 9px;
+}
 
   .pylon-interlude {
     padding: 45px 6vw;
