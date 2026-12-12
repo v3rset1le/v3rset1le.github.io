@@ -1073,3 +1073,7 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     transition: none;
   }
 }
+.archive-card[href="../../projects/use-your-head/"] .archive-card-art {
+  min-height: 0;
+  aspect-ratio: 1.35 / 1;
+}
