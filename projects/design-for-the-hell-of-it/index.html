@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -26,9 +27,92 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../../style.css">
+
+  <style>
+
+    .dfthoi-page {
+      --dfthoi-purple: #8055d9;
+      --dfthoi-lavender: #c9b6f2;
+      --dfthoi-light: #f0e9ff;
+      --dfthoi-dark: #21152f;
+      --dfthoi-accent: #a77aff;
+    }
+
+    .dfthoi-page .project-hero {
+      background: var(--dfthoi-purple);
+      color: var(--dfthoi-light);
+      border-bottom: 2px solid var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-hero h1 em {
+      color: var(--dfthoi-lavender);
+      -webkit-text-stroke: 2px var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-hero .red-dot {
+      color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-feature {
+      background: var(--dfthoi-light);
+    }
+
+    .dfthoi-page .project-feature > a {
+      border-color: var(--dfthoi-dark);
+      background: var(--dfthoi-lavender);
+    }
+
+    .dfthoi-page .project-information {
+      background: var(--dfthoi-light);
+      border-color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-info-heading {
+      border-color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-info-heading h2 em,
+    .dfthoi-page .project-extra h2 em {
+      color: var(--dfthoi-purple);
+    }
+
+    .dfthoi-page .project-meta,
+    .dfthoi-page .project-meta div {
+      border-color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-extra {
+      background: var(--dfthoi-lavender);
+      color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-end {
+      background: var(--dfthoi-dark);
+      color: var(--dfthoi-light);
+      border-color: var(--dfthoi-dark);
+    }
+
+    .dfthoi-page .project-end h2 {
+      color: var(--dfthoi-light);
+    }
+
+    .dfthoi-page .project-end .blue-dot {
+      color: var(--dfthoi-accent);
+    }
+
+    .dfthoi-page .project-end > a {
+      border-color: var(--dfthoi-light);
+    }
+
+    @media(max-width:700px) {
+      .dfthoi-page .project-info-heading {
+        border-bottom-color: var(--dfthoi-dark);
+      }
+    }
+  </style>
 </head>
 
-<body class="project-page">
+<body class="project-page dfthoi-page">
 
   <div class="topline">
     <span>v3rset1le® / PROJECT ARCHIVE</span>
