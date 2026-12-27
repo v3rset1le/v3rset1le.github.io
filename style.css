@@ -2206,3 +2206,32 @@ backdrop-filter: blur(2px) saturate(190%);
     transition-duration: .08s;
   }
 }
+/* ==========================
+   ARCHIVE — EXTRA COLOUR
+========================== */
+
+/* New project card colours */
+
+.archive-cyan {
+  background: #65e9ed;
+  color: #171717;
+}
+
+.archive-pink {
+  background: #ff8da1;
+  color: #171717;
+}
+
+/* A little more personality in the archive headings */
+
+.archive-category:nth-of-type(1) .archive-section-heading {
+  border-top: 5px solid var(--red);
+}
+
+.archive-posters .archive-section-heading {
+  border-top: 5px solid var(--blue);
+}
+
+.archive-random .archive-section-heading {
+  border-top: 5px solid var(--yellow);
+}
