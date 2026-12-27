@@ -1758,3 +1758,340 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     margin-top: 40px;
   }
 }
+
+/* =================================
+   APPLE OF YOUR EYE — HALFTONE
+================================= */
+
+.aoye-page {
+  --aoye-black: #171717;
+  --aoye-paper: #e6dfd2;
+  --aoye-red: #ed3028;
+
+  background: var(--aoye-paper);
+  color: var(--aoye-black);
+}
+
+/* HERO */
+
+.aoye-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 8vw 50px;
+  background: var(--aoye-black);
+  color: var(--aoye-paper);
+  border-bottom: 2px solid var(--aoye-black);
+}
+
+.aoye-hero-top,
+.aoye-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .07em;
+}
+
+.aoye-title-wrap {
+  position: relative;
+  padding: 75px 0 65px;
+}
+
+.aoye-kicker {
+  font: 11px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+
+/* BIG HALFTONE TITLE */
+
+.aoye-title-wrap h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: clamp(85px, 17vw, 230px)/.75 "Archivo Black";
+  letter-spacing: -.105em;
+  margin: 35px 0;
+}
+
+.aoye-halftone {
+  display: block;
+  color: transparent;
+  background-image:
+    repeating-radial-gradient(
+      circle,
+      rgba(23, 23, 23, .65) 0 1px,
+      transparent 1.3px 4px
+    ),
+    linear-gradient(
+      var(--aoye-red),
+      var(--aoye-red)
+    );
+  background-size: 5px 5px, 100% 100%;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: contrast(1.2);
+  transition: background-size .5s ease, filter .4s ease;
+}
+
+.aoye-eye {
+  background-image:
+    repeating-radial-gradient(
+      circle,
+      rgba(23, 23, 23, .7) 0 1px,
+      transparent 1.3px 4px
+    ),
+    linear-gradient(
+      var(--aoye-paper),
+      var(--aoye-paper)
+    );
+}
+
+.aoye-title-wrap h1:hover .aoye-halftone {
+  filter: contrast(1.7);
+}
+
+.aoye-title-middle {
+  display: block;
+  font: clamp(25px, 5vw, 65px)/1 "DM Mono", monospace;
+  letter-spacing: -.04em;
+  margin: 22px 0 25px 5%;
+  color: var(--aoye-paper);
+}
+
+/* STICKER */
+
+.aoye-sticker {
+  position: absolute;
+  right: 6%;
+  top: 32%;
+  width: clamp(90px, 12vw, 145px);
+  aspect-ratio: 1;
+  border: 2px solid var(--aoye-black);
+  border-radius: 50%;
+  background: var(--aoye-red);
+  color: var(--aoye-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(12deg);
+  box-shadow: 5px 5px var(--aoye-paper);
+  font: 10px "DM Mono", monospace;
+  transition: transform .3s ease;
+}
+
+.aoye-sticker strong {
+  font: 35px/.9 "Archivo Black";
+}
+
+.aoye-sticker b {
+  font-size: 25px;
+  margin-top: 3px;
+}
+
+.aoye-sticker:hover {
+  transform: rotate(-9deg) scale(1.12);
+}
+
+/* HERO FOOT */
+
+.aoye-hero-bottom {
+  align-items: end;
+}
+
+.aoye-hero-bottom p {
+  max-width: 420px;
+  font: 20px/1.35 "Space Grotesk";
+  margin: 0;
+}
+
+.aoye-hero-crosshair {
+  position: absolute;
+  right: 4%;
+  bottom: 15%;
+  font: 30px "DM Mono", monospace;
+  color: var(--aoye-red);
+}
+
+/* ARTWORK */
+
+.aoye-feature {
+  background: var(--aoye-paper);
+  color: var(--aoye-black);
+}
+
+.aoye-feature > a {
+  background: var(--aoye-black);
+  border: 2px solid var(--aoye-black);
+}
+
+.aoye-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter .4s ease;
+}
+
+.aoye-feature > a:hover img {
+  filter: contrast(1.12);
+}
+
+.aoye-art-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 12px;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .06em;
+}
+
+/* INTERLUDE */
+
+.aoye-interlude {
+  position: relative;
+  overflow: hidden;
+  background: var(--aoye-red);
+  color: var(--aoye-black);
+  padding: 65px 8vw 55px;
+  border-top: 2px solid var(--aoye-black);
+  border-bottom: 2px solid var(--aoye-black);
+}
+
+.aoye-interlude-top,
+.aoye-interlude-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .08em;
+}
+
+.aoye-interlude h2 {
+  font: clamp(65px, 12vw, 155px)/.8 "Archivo Black";
+  letter-spacing: -.09em;
+  margin: 55px 0 40px;
+}
+
+.aoye-interlude h2 em {
+  color: var(--aoye-paper);
+  font-style: normal;
+  -webkit-text-stroke: 2px var(--aoye-black);
+}
+
+.aoye-interlude > p {
+  max-width: 420px;
+  font: 18px/1.5 "Space Grotesk";
+}
+
+.aoye-interlude-bottom {
+  margin-top: 55px;
+}
+
+/* INFORMATION */
+
+.aoye-information {
+  background: var(--aoye-paper);
+  color: var(--aoye-black);
+}
+
+.aoye-information .project-info-heading h2 em {
+  color: var(--aoye-red);
+  font-style: normal;
+}
+
+.aoye-information .project-meta {
+  border-color: var(--aoye-black);
+}
+
+.aoye-information .project-meta div {
+  border-color: var(--aoye-black);
+}
+
+/* END */
+
+.aoye-end {
+  background: var(--aoye-black);
+  color: var(--aoye-paper);
+  border-top: 2px solid var(--aoye-black);
+}
+
+.aoye-end h2 {
+  color: var(--aoye-paper);
+}
+
+.aoye-end h2 em {
+  color: var(--aoye-red);
+  font-style: normal;
+  -webkit-text-stroke: 1px var(--aoye-paper);
+}
+
+.aoye-end > a {
+  border-color: var(--aoye-paper);
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  .aoye-hero {
+    padding: 40px 6vw;
+  }
+
+  .aoye-hero-top,
+  .aoye-hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .aoye-title-wrap {
+    padding: 65px 0 55px;
+  }
+
+  .aoye-title-wrap h1 {
+    font-size: clamp(75px, 17vw, 130px);
+  }
+
+  .aoye-title-middle {
+    font-size: 25px;
+    margin: 20px 0;
+  }
+
+  .aoye-sticker {
+    right: 0;
+    top: 10px;
+    width: 70px;
+    font-size: 8px;
+  }
+
+  .aoye-sticker strong {
+    font-size: 20px;
+  }
+
+  .aoye-hero-bottom p {
+    font-size: 17px;
+  }
+
+  .aoye-interlude {
+    padding: 45px 6vw;
+  }
+
+  .aoye-interlude h2 {
+    font-size: clamp(55px, 12vw, 90px);
+    margin: 40px 0;
+  }
+
+  .aoye-interlude-bottom {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .aoye-art-caption {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
