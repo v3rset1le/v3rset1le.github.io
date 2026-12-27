@@ -2100,10 +2100,9 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
 ========================== */
 
 @media (hover: hover) and (pointer: fine) {
+
   html.custom-cursor,
-  html.custom-cursor body,
-  html.custom-cursor a,
-  html.custom-cursor button {
+  html.custom-cursor * {
     cursor: none !important;
   }
 
@@ -2118,17 +2117,22 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     transform: translate(-50%, -50%);
   }
 
-  /* The precise little dot */
+  /* RED DOT */
 
   .cursor-dot {
     width: 6px;
     height: 6px;
     background: var(--red);
     box-shadow: 0 0 0 1px rgba(23,23,23,.15);
-    transition: opacity .18s ease, scale .18s ease;
+    opacity: 1;
+    transition: opacity .18s ease;
   }
 
-  /* Liquid glass */
+  .cursor-dot.is-hidden {
+    opacity: 0;
+  }
+
+  /* LIQUID GLASS */
 
   .cursor-glass {
     width: 44px;
@@ -2159,39 +2163,19 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
       background .25s ease;
   }
 
-  .cursor-glass.is-hovering {
-    width: 50px;
-    height: 50px;
-    background:
-      radial-gradient(
-        circle at 30% 25%,
-        rgba(255,255,255,.8),
-        rgba(255,255,255,.2) 40%,
-        rgba(255,255,255,.08) 75%
-      );
+  .cursor-glass.is-visible {
+    opacity: 1;
+    scale: 1;
   }
-
-  /* Moving cursor */
 
   .cursor-glass.is-hidden {
     opacity: 0;
     scale: .75;
   }
 
-  .cursor-dot.is-hidden {
-    opacity: 0;
-    scale: .5;
-  }
-
-  /* Settled cursor */
-
-  .cursor-glass.is-visible {
-    opacity: 1;
-    scale: 1;
-  }
-
-  .cursor-dot.is-visible {
-    opacity: 0;
+  .cursor-glass.is-hovering {
+    width: 50px;
+    height: 50px;
   }
 }
 
@@ -2199,20 +2183,5 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
   .cursor-glass,
   .cursor-dot {
     transition-duration: .08s;
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  html.custom-cursor,
-  html.custom-cursor * {
-    cursor: none !important;
-  }
-
-  .cursor-dot {
-    opacity: 1;
-    z-index: 999999;
-  }
-
-  .cursor-glass {
-    z-index: 999998;
   }
 }
