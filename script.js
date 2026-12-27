@@ -35,36 +35,17 @@ window.addEventListener("DOMContentLoaded", () => {
   let moveTimer;
 
   const interactables = [
-    "a",
-    "button",
-    "input",
-    "textarea",
-    "select",
-    "[role='button']",
-    ".project",
-    ".archive-card",
-    ".project-art",
-    ".burst",
-    ".join-sticker",
-    ".pylon-sticker",
-    ".no-luck-sticker",
+    "a", "button", "input", "textarea", "select",
+    "[role='button']", ".project", ".archive-card",
+    ".project-art", ".burst", ".join-sticker",
+    ".pylon-sticker", ".no-luck-sticker",
     ".supernova-sticker"
   ].join(",");
 
-  function showGlass() {
-    glass.classList.remove("is-hidden");
-    dot.classList.remove("is-hidden");
-
-    if (hovering) {
-      glass.classList.add("is-visible");
-      dot.classList.add("is-visible");
-    }
-  }
-
-  function hideGlass() {
-    glass.classList.remove("is-visible");
-    glass.classList.add("is-hidden");
-    dot.classList.add("is-visible");
+  function updateCursor() {
+    glass.classList.toggle("is-visible", hovering);
+    glass.classList.toggle("is-hovering", hovering);
+    dot.classList.toggle("is-visible", !hovering);
   }
 
   document.addEventListener("pointermove", event => {
@@ -74,29 +55,39 @@ window.addEventListener("DOMContentLoaded", () => {
     dot.style.left = mouseX + "px";
     dot.style.top = mouseY + "px";
 
-    hideGlass();
+    glass.classList.remove("is-visible");
+    dot.classList.add("is-visible");
 
     clearTimeout(moveTimer);
-    moveTimer = setTimeout(showGlass, 130);
+
+    moveTimer = setTimeout(() => {
+      updateCursor();
+    }, 130);
   });
 
   document.addEventListener("pointerover", event => {
-    if (event.target.closest(interactables)) {
+    const target = event.target instanceof Element
+      ? event.target.closest(interactables)
+      : null;
+
+    if (target) {
       hovering = true;
-      glass.classList.add("is-hovering");
-      showGlass();
+      updateCursor();
     }
   });
 
   document.addEventListener("pointerout", event => {
-    if (event.target.closest(interactables)) {
-      const next = event.relatedTarget;
+    const target = event.target instanceof Element
+      ? event.target.closest(interactables)
+      : null;
 
-      if (!next || !next.closest(interactables)) {
-        hovering = false;
-        glass.classList.remove("is-hovering");
-        glass.classList.remove("is-visible");
-      }
+    const next = event.relatedTarget instanceof Element
+      ? event.relatedTarget.closest(interactables)
+      : null;
+
+    if (target && !next) {
+      hovering = false;
+      updateCursor();
     }
   });
 
