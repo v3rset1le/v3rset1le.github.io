@@ -2201,3 +2201,18 @@ footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:e
     transition-duration: .08s;
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+
+  .cursor-dot {
+    opacity: 1;
+    z-index: 999999;
+  }
+
+  .cursor-glass {
+    z-index: 999998;
+  }
+}
