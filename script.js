@@ -28,11 +28,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
   let mouseX = -100;
   let mouseY = -100;
+  let dotX = -100;
+  let dotY = -100;
   let glassX = -100;
   let glassY = -100;
 
   let hovering = false;
-  let moveTimer;
 
   const interactables = [
     "a", "button", "input", "textarea", "select",
@@ -45,24 +46,12 @@ window.addEventListener("DOMContentLoaded", () => {
   function updateCursor() {
     glass.classList.toggle("is-visible", hovering);
     glass.classList.toggle("is-hovering", hovering);
-    dot.classList.toggle("is-visible", !hovering);
+    dot.classList.toggle("is-hidden", hovering);
   }
 
   document.addEventListener("pointermove", event => {
     mouseX = event.clientX;
     mouseY = event.clientY;
-
-    dot.style.left = mouseX + "px";
-    dot.style.top = mouseY + "px";
-
-    glass.classList.remove("is-visible");
-    dot.classList.add("is-visible");
-
-    clearTimeout(moveTimer);
-
-    moveTimer = setTimeout(() => {
-      updateCursor();
-    }, 130);
   });
 
   document.addEventListener("pointerover", event => {
@@ -91,15 +80,23 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  function animateGlass() {
+  function animateCursor() {
+    /* Softer trailing red dot */
+    dotX += (mouseX - dotX) * 0.12;
+    dotY += (mouseY - dotY) * 0.12;
+
+    /* Slightly smoother glass movement */
     glassX += (mouseX - glassX) * 0.16;
     glassY += (mouseY - glassY) * 0.16;
+
+    dot.style.left = dotX + "px";
+    dot.style.top = dotY + "px";
 
     glass.style.left = glassX + "px";
     glass.style.top = glassY + "px";
 
-    requestAnimationFrame(animateGlass);
+    requestAnimationFrame(animateCursor);
   }
 
-  animateGlass();
+  animateCursor();
 });
