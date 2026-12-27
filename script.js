@@ -12,7 +12,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 /* V3RSET1LE — GLOBAL CUSTOM CURSOR */
 
-(() => {
+window.addEventListener("DOMContentLoaded", () => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     return;
   }
@@ -111,4 +111,4 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   }
 
   animateGlass();
-})();
+});
