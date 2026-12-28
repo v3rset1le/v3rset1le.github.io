@@ -2938,3 +2938,11 @@ backdrop-filter: blur(2px) saturate(190%);
   font-family: "Beckett", serif;
   font-weight: normal;
 }
+/* BY DESIGN — FINAL TYPOGRAPHY SPACING */
+
+.bd-end h2 {
+  font-family: "Beckett", serif;
+  font-weight: normal;
+  letter-spacing: .025em;
+  word-spacing: .12em;
+}
