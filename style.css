@@ -2585,14 +2585,14 @@ backdrop-filter: blur(2px) saturate(190%);
   justify-content: space-around;
 
   width: 137%;
-  transform: translateX(5%) rotate(-5deg);
+  transform: translateX(10%) rotate(-5deg);
 
   pointer-events: none;
   color: rgba(255, 235, 205, .42);
 
   font-family: "Beckett", serif;
   font-size: clamp(45px, 8vw, 115px);
-  line-height: .65;
+  line-height: .5;
   letter-spacing: 0;
   white-space: nowrap;
 }
@@ -2941,6 +2941,6 @@ backdrop-filter: blur(2px) saturate(190%);
 .bd-end h2 {
   font-family: "Beckett", serif;
   font-weight: normal;
-  letter-spacing: .025em;
+  letter-spacing: .02em;
   word-spacing: .075em;
 }
