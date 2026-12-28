@@ -3621,3 +3621,138 @@ backdrop-filter: blur(2px) saturate(190%);
   }
 
 }
+
+/* ==================================
+   ARCHIVE — MINIMAL INTERACTIVE CARDS
+================================== */
+
+/* Keep the whole archive neutral */
+
+.archive-page {
+  --archive-accent: #77766e;
+  --archive-surface: #eae8e2;
+}
+
+/* Blank project covers */
+
+.archive-page .archive-card-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.13 / 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--archive-surface);
+  border: 1px solid rgba(36, 37, 33, .14);
+  border-radius: 3px;
+
+  transition: border-color .3s ease;
+}
+
+/* Hidden artwork */
+
+.archive-page .archive-card-preview {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: none;
+  transform-origin: top center;
+
+  transition: opacity .4s ease;
+}
+
+/* Project name on the blank cover */
+
+.archive-card-cover {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 25px;
+  text-align: center;
+
+  color: #343530;
+  font: 600 clamp(21px, 2.8vw, 34px)/1.05 "Space Grotesk", sans-serif;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+/* Reveal artwork */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .archive-page .archive-card:hover .archive-card-preview,
+  .archive-page .archive-card:focus-visible .archive-card-preview {
+    opacity: 1;
+  }
+
+  .archive-page .archive-card:hover .archive-card-cover,
+  .archive-page .archive-card:focus-visible .archive-card-cover {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  .archive-page .archive-card:hover .archive-card-art {
+    border-color: rgba(36, 37, 33, .3);
+  }
+
+}
+
+/* Keep captions clean */
+
+.archive-page .archive-card-caption {
+  padding-top: 13px;
+}
+
+.archive-page .archive-card-caption b {
+  color: #242521;
+}
+
+.archive-page .archive-card-arrow {
+  background: transparent;
+}
+
+.archive-page .archive-card:hover .archive-card-arrow {
+  background: #343530;
+  border-color: #343530;
+  color: #f5f3ee;
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+
+  .archive-card-cover {
+    padding: 12px;
+    font-size: clamp(15px, 4vw, 24px);
+  }
+
+}
+
+/* Reduced motion */
+
+@media(prefers-reduced-motion: reduce) {
+  .archive-page .archive-card-preview,
+  .archive-page .archive-card-cover {
+    transition: none;
+  }
+}
