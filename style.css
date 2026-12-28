@@ -2585,7 +2585,7 @@ backdrop-filter: blur(2px) saturate(190%);
   justify-content: space-around;
 
   width: 137%;
-  transform: translateX(-5%) rotate(-5deg);
+  transform: translateX(5%) rotate(-5deg);
 
   pointer-events: none;
   color: rgba(255, 235, 205, .42);
@@ -2942,5 +2942,5 @@ backdrop-filter: blur(2px) saturate(190%);
   font-family: "Beckett", serif;
   font-weight: normal;
   letter-spacing: .025em;
-  word-spacing: .10em;
+  word-spacing: .075em;
 }
