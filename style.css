@@ -2592,7 +2592,7 @@ backdrop-filter: blur(2px) saturate(190%);
 
   font-family: "Beckett", serif;
   font-size: clamp(45px, 8vw, 115px);
-  line-height: .5;
+  line-height: .25;
   letter-spacing: 0;
   white-space: nowrap;
 }
