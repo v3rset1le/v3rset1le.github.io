@@ -477,8 +477,139 @@
     </div>
 
   </footer>
+<script>
+/* ARCHIVE — INTERACTIVE ARTWORK REVEALS */
 
-  <script src="../../script.js"></script>
+document.querySelectorAll(".archive-card").forEach(card => {
+
+  const box = card.querySelector(".archive-card-art");
+  const img = card.querySelector(".archive-card-preview");
+  const caption = card.querySelector(".archive-card-caption-main b");
+
+  if (!box || !img || !caption) return;
+
+  // Automatically use the project name as the cover title.
+  const cover = document.createElement("strong");
+  cover.className = "archive-card-cover";
+  cover.textContent = caption.textContent.trim();
+  box.appendChild(cover);
+
+  let active = false;
+  let frame = null;
+
+  let startTime = 0;
+  let lastMove = 0;
+
+  let progress = 0;
+  let targetProgress = 0;
+
+  const duration = 16000;
+
+  const clamp = (value, min, max) =>
+    Math.max(min, Math.min(max, value));
+
+  function updateImage() {
+
+    if (!active) return;
+
+    const now = performance.now();
+
+    // Slowly scroll down and back up when idle.
+    if (now - lastMove >= 1200) {
+
+      const phase =
+        ((now - startTime) % duration) / duration;
+
+      targetProgress =
+        phase < 0.5 ? phase * 2 : 2 - phase * 2;
+    }
+
+    // Smooth movement.
+    progress += (targetProgress - progress) * 0.075;
+
+    if (img.complete && img.naturalWidth) {
+
+      const imageHeight =
+        box.clientWidth *
+        img.naturalHeight /
+        img.naturalWidth;
+
+      const travel = Math.max(
+        0,
+        imageHeight - box.clientHeight
+      );
+
+      const y = -travel * progress;
+
+      img.style.top = `${y}px`;
+    }
+
+    frame = requestAnimationFrame(updateImage);
+  }
+
+
+  card.addEventListener("pointerenter", event => {
+
+    if (event.pointerType !== "mouse") return;
+
+    active = true;
+
+    startTime = performance.now();
+    lastMove = startTime;
+
+    progress = 0;
+    targetProgress = 0;
+
+    img.style.top = "0px";
+
+    if (frame) cancelAnimationFrame(frame);
+
+    if (!window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches) {
+      frame = requestAnimationFrame(updateImage);
+    }
+
+  });
+
+
+  card.addEventListener("pointermove", event => {
+
+    if (!active || event.pointerType !== "mouse") return;
+
+    const rect = box.getBoundingClientRect();
+
+    targetProgress = clamp(
+      (event.clientY - rect.top) / rect.height,
+      0,
+      1
+    );
+
+    lastMove = performance.now();
+
+  });
+
+
+  card.addEventListener("pointerleave", () => {
+
+    active = false;
+
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
+
+    progress = 0;
+    targetProgress = 0;
+
+    img.style.top = "0px";
+
+  });
+
+});
+</script>
+
+<script src="../../script.js"></script>
 
 </body>
 </html>
