@@ -3683,12 +3683,18 @@ backdrop-filter: blur(2px) saturate(190%);
   display: grid;
   place-items: center;
 
-  padding: 25px;
+  width: 100%;
+  max-width: 100%;
+  padding: 20px;
+
   text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 
   color: #343530;
-  font: 600 clamp(21px, 2.8vw, 34px)/1.05 "Space Grotesk", sans-serif;
-  letter-spacing: -.055em;
+  font: 600 clamp(15px, 1.8vw, 23px)/1.15
+        "Space Grotesk", sans-serif;
+  letter-spacing: -.035em;
   text-transform: uppercase;
 
   transition:
@@ -3741,9 +3747,10 @@ backdrop-filter: blur(2px) saturate(190%);
 
 @media(max-width:700px) {
 
+  @media(max-width:700px) {
   .archive-card-cover {
     padding: 12px;
-    font-size: clamp(15px, 4vw, 24px);
+    font-size: clamp(13px, 3.5vw, 17px);
   }
 
 }
