@@ -2881,3 +2881,39 @@ backdrop-filter: blur(2px) saturate(190%);
     transition: none;
   }
 }
+/* ==========================
+   BY DESIGN — BECKETT TYPE
+========================== */
+
+@font-face {
+  font-family: "Beckett";
+  src: url("assets/fonts/BECKETT_.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Main title */
+.bd-title-wrap h1,
+.bd-title-wrap h1 span,
+.bd-title-wrap h1 em {
+  font-family: "Beckett", serif;
+  font-weight: normal;
+}
+
+/* Repeated typography */
+.bd-echoes {
+  font-family: "Beckett", serif;
+}
+
+/* Afterglow statement */
+.bd-reflection-content h2 {
+  font-family: "Beckett", serif;
+  font-weight: normal;
+}
+
+/* Final statement */
+.bd-end h2 {
+  font-family: "Beckett", serif;
+  font-weight: normal;
+}
