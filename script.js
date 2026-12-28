@@ -13,6 +13,15 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 /* V3RSET1LE — GLOBAL CUSTOM CURSOR */
 
 window.addEventListener("DOMContentLoaded", () => {
+    const path = window.location.pathname;
+
+  const isHomePage =
+    path === "/" || path === "/index.html";
+
+  const isArchivePage =
+    document.body.classList.contains("archive-page");
+
+  if (!isHomePage && !isArchivePage) return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     return;
   }
