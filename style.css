@@ -2426,7 +2426,7 @@ backdrop-filter: blur(2px) saturate(190%);
 
 .bd-stamp {
   position: absolute;
-  right: -16%;
+  right: -19%;
   top: 20%;
   width: 110px;
   aspect-ratio: 1;
@@ -2441,6 +2441,16 @@ backdrop-filter: blur(2px) saturate(190%);
   font: 8px/1.5 "DM Mono", monospace;
   letter-spacing: .08em;
   text-align: center;
+  transition:
+  transform .35s cubic-bezier(.2,.8,.2,1),
+  background .35s ease,
+  box-shadow .35s ease;
+}
+
+.bd-stamp:hover {
+  transform: rotate(-5deg) scale(1.12);
+  background: rgba(255, 240, 220, .16);
+  box-shadow: 0 0 28px rgba(255, 220, 165, .28);
 }
 
 .bd-stamp strong {
@@ -2567,16 +2577,16 @@ backdrop-filter: blur(2px) saturate(190%);
 
 .bd-echoes {
   position: absolute;
-  inset: -8% -15%;
+  inset: -8% -15% -8% -28%;
   z-index: -1;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  transform: rotate(-5deg);
+  transform: translateX(-5%) rotate(-5deg);
   pointer-events: none;
-  color: rgba(255, 235, 205, .17);
-  font: clamp(40px, 8vw, 115px)/.9 "Archivo Black";
-  letter-spacing: -.08em;
+  color: rgba(255, 235, 205, .22);
+  font: clamp(40px, 8vw, 115px)/.9 "Beckett", serif;
+  letter-spacing: -.04em;
   white-space: nowrap;
 }
 
@@ -2891,14 +2901,6 @@ backdrop-filter: blur(2px) saturate(190%);
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-}
-
-/* Main title */
-.bd-title-wrap h1,
-.bd-title-wrap h1 span,
-.bd-title-wrap h1 em {
-  font-family: "Beckett", serif;
-  font-weight: normal;
 }
 
 /* Repeated typography */
