@@ -3694,3 +3694,111 @@ backdrop-filter: blur(2px) saturate(190%);
     transition: none;
   }
 }
+
+/* ==========================================
+   ARCHIVE — RESTORE INTERACTIVE COVER SYSTEM
+========================================== */
+
+/* Artwork container */
+
+.archive-page .archive-card-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0;
+}
+
+/* Hidden artwork */
+
+.archive-page .archive-card-art > img.archive-card-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+
+  opacity: 0;
+  transform: none;
+  transform-origin: top center;
+  object-fit: initial;
+  pointer-events: none;
+
+  will-change: auto;
+  transition: opacity .4s ease;
+}
+
+/* Project title covers */
+
+.archive-page .archive-card-art > strong.archive-card-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+
+  color: #343530;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(13px, 1.4vw, 17px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  opacity: 1;
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+/* Reveal artwork on hover */
+
+.archive-page .archive-card:hover .archive-card-art > img.archive-card-preview,
+.archive-page .archive-card:focus-visible .archive-card-art > img.archive-card-preview {
+  opacity: 1;
+}
+
+.archive-page .archive-card:hover .archive-card-art > strong.archive-card-cover,
+.archive-page .archive-card:focus-visible .archive-card-art > strong.archive-card-cover {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Subtle interaction */
+
+.archive-page .archive-card:hover .archive-card-art {
+  border-color: rgba(36, 37, 33, .3);
+}
+
+/* Smaller screens */
+
+@media(max-width:700px) {
+  .archive-page .archive-card-art > strong.archive-card-cover {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+  .archive-page .archive-card-preview,
+  .archive-page .archive-card-cover {
+    transition: none;
+  }
+}
