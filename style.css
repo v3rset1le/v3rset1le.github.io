@@ -2592,10 +2592,8 @@ backdrop-filter: blur(2px) saturate(190%);
 
   font-family: "Beckett", serif;
   font-size: clamp(45px, 8vw, 115px);
-  line-height: .9;
+  line-height: .65;
   letter-spacing: 0;
-
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -2944,5 +2942,5 @@ backdrop-filter: blur(2px) saturate(190%);
   font-family: "Beckett", serif;
   font-weight: normal;
   letter-spacing: .025em;
-  word-spacing: .12em;
+  word-spacing: .10em;
 }
