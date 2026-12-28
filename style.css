@@ -2577,17 +2577,36 @@ backdrop-filter: blur(2px) saturate(190%);
 
 .bd-echoes {
   position: absolute;
-  inset: -8% -15% -8% -28%;
-  z-index: 0;
+  inset: -8% -15% -8% -22%;
+  z-index: 1;
+
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+
+  width: 137%;
   transform: translateX(-5%) rotate(-5deg);
+
   pointer-events: none;
-  color: rgba(255, 235, 205, .28);
-  font: clamp(40px, 8vw, 115px)/.9 "Beckett", serif;
-  letter-spacing: -.04em;
+  color: rgba(255, 235, 205, .42);
+
+  font-family: "Beckett", serif;
+  font-size: clamp(45px, 8vw, 115px);
+  line-height: .9;
+  letter-spacing: 0;
+
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.bd-echoes span {
+  display: block;
+  width: max-content;
+}
+
+.bd-echoes span:nth-child(even) {
+  color: rgba(40, 47, 55, .28);
+  transform: translateX(-8%);
 }
 
 .bd-echoes span:nth-child(even) {
@@ -2597,7 +2616,7 @@ backdrop-filter: blur(2px) saturate(190%);
 
 .bd-reflection-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: 1000px;
   text-align: center;
